@@ -23,7 +23,7 @@
 | 12 | Testing & Quality Assurance | ✅ Selesai | [Folder](12-week-12-testing-quality-assurance/) |
 | 13 | CI/CD Automation | ✅ Selesai | [Folder](13-week-13-ci-cd-automation/) |
 | 14 | Deployment & Monitoring | ✅ Selesai | [Folder](14-week-14-deployment-monitoring/) |
-| 15 | Secure Mobile Development | ⏳ Belum | [Folder](15-week-15-secure-mobile-development/) |
+| 15 | Secure Mobile Development | ✅ Selesai | [Folder](15-week-15-secure-mobile-development/) |
 | 16 | Final Project Expo | ⏳ Belum | [Folder](16-week-16-final-project-expo/) |
 
 ---
@@ -115,7 +115,7 @@
 1. **Rahasia Identitas:** Menyimpan tiket otentikasi di repositori yang tak ber-enkripsi (*plain-text*) adalah bencana maut bagi aplikasi standar industri/perbankan.
 2. **Segmentasi Saluran Komunikasi FCM:** Memisahkan jalur berita umum (*Topic*) dari jalur berita rahasia (*Device Token*) menyehatkan infrastruktur dan efisiensi *bandwith* notifikasi skala masif.
 
-*Diperbarui: 25 November 2026*
+*Diperbarui: 30 November 2026*
 ## Minggu 7 — Highlight
 
 ### Tugas Utama: Clean Architecture
@@ -238,3 +238,20 @@
 ### Refleksi Kunci Minggu 14
 1. **Bukti Mengalahkan Klaim:** Dashboard membuktikan event dan error diterima; HTTP 204 di logcat tetap milik Analytics, bukan Crashlytics.
 2. **Keterbatasan Harus Ditulis:** Dashboard dan Play Console tidak tersedia, dan itu dicatat, bukan ditutupi.
+
+---
+
+## Minggu 15 - Highlight
+
+### Tugas Utama: Secure Mobile Development
+- **Threat Model:** 6 aset, 6 aktor, 7 jalur serangan, dan 9 risiko berprioritas di `docs/threat-model.md`.
+- **Security Review:** 6 temuan dengan bukti, dampak, mitigasi, dan status di `docs/security-review.md`.
+- **Risk Register:** 8 risiko, termasuk 3 risiko yang diterima dengan justifikasi tertulis.
+- **Redaksi Log:** `SecureLog` menyamarkan NIK, nomor HP, email, JWT, API key, dan parameter URL bertanda tangan; log nonaktif di release.
+- **Hardening Android:** `allowBackup=false`, `usesCleartextTraffic=false`, `networkSecurityConfig` eksplisit, dan `FLAG_SECURE` terarah pada layar sensitif.
+- **Build Terobfuscate:** APK 49,20 MB dengan `--obfuscate --split-debug-info`, SHA-256 `CAD72C6D...60EBD8`.
+- **Bukti Nyata:** `run-as` membuktikan token tidak ada di SharedPreferences, dan `aapt2` membuktikan atribut manifest release.
+
+### Refleksi Kunci Minggu 15
+1. **Bukti Mengalahkan Keyakinan AI:** Dua temuan AI yang paling yakin justru salah, dibantah isi file pada perangkat dan dokumentasi paket.
+2. **Risiko Diterima Harus Ditulis:** Firebase client key, otorisasi klien, dan tanpa pinning diterima dengan pemicu peninjauan ulang, bukan diabaikan.

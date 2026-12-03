@@ -115,7 +115,7 @@ Repository ini berisi modul praktikum berbasis codelab untuk mata kuliah **Pemro
 | 12 | Testing & Quality Assurance | Unit test, widget test, integration test untuk menjaga kualitas aplikasi | [Week 12](./12-week-12-testing-quality-assurance) | ✅ |
 | 13 | CI/CD & Automation | Pipeline otomatis untuk build, test, dan release, pengaturan environment variable & secret | [Week 13](./13-week-13-ci-cd-automation) | ✅ |
 | 14 | Deployment & Monitoring | Deployment beta, release management, monitoring aplikasi, analisis crash & performa | [Week 14](./14-week-14-deployment-monitoring) | ✅ |
-| 15 | Secure Mobile Development | OWASP Mobile Top 10, security hardening, privacy, secure storage | [Week 15](./15-week-15-secure-mobile-development) | Coming Soon |
+| 15 | Secure Mobile Development | OWASP Mobile Top 10, security hardening, privacy, secure storage | [Week 15](./15-week-15-secure-mobile-development) | ✅ |
 | 16 | Final Project Expo | Demonstrasi proyek akhir, review arsitektur, deployment, testing, refleksi penggunaan AI | [Week 16](./16-week-16-final-project-expo) | Coming Soon |
 
 ### Continuous Integration
@@ -183,7 +183,7 @@ Firebase. Konfigurasi ini adalah pengenal klien publik, bukan keystore atau toke
 - [x] Melakukan optimasi performa aplikasi berdasarkan pengukuran profiling.
 - [x] Melakukan testing dan quality assurance secara menyeluruh.
 - [x] Melakukan deployment, monitoring, serta analisis crash dan performa.
-- [ ] Menerapkan praktik keamanan mobile (OWASP Mobile Top 10) pada proyek akhir.
+- [x] Menerapkan praktik keamanan mobile (OWASP Mobile Top 10) pada proyek akhir.
 
 ---
 
