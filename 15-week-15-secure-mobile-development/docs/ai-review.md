@@ -98,7 +98,20 @@ berbasis `encrypt` package, dengan alasan "lebih terkontrol".
 | Screenshot layar Pengaturan AI tanpa proteksi | M8 | AI tidak menyebut; ditemukan lewat uji manual screenshot (SEC-006) |
 | Release belum memakai obfuscation | M7 | AI tidak menyebut; ditemukan lewat pemeriksaan perintah build |
 
-## 7. Ringkasan Keputusan
+## 7. AI Verification Checklist
+
+Sesuai daftar verifikasi pada jobsheet, dengan bukti konkret:
+
+| No | Pertanyaan verifikasi | Hasil | Bukti |
+|:--:|---|---|---|
+| 1 | Apakah temuan merujuk kode yang benar-benar ada pada versi saat ini? | Ya, untuk temuan 3, 4, dan 5. Temuan 1 dan 2 merujuk perilaku paket, bukan kode aplikasi | `grep` pada `lib/core/frame_timing_recorder.dart` dan `lib/core/monitoring.dart`; `AndroidManifest.xml` |
+| 2 | Apakah ada false positive akibat konteks yang tidak lengkap? | Ya, dua: temuan 1 dan 2 tentang secure storage | Isi `shared_prefs/FlutterSecureStorage.xml` berupa ciphertext; dokumentasi paket 9.2.4 |
+| 3 | Apakah ada false negative yang tidak disebut AI? | Ya, tiga: Firebase key di binary, screenshot layar sensitif, build tanpa obfuscation | `strings libapp.so`, uji `screencap`, perintah `flutter build` |
+| 4 | Apakah rekomendasi masih berlaku untuk versi paket yang digunakan? | Ya untuk `flutter_secure_storage` 9.2.4, `dio` 5.8.0, dan Flutter 3.47.2 | `pubspec.lock`; dokumentasi paket versi tersebut |
+| 5 | Apakah perbaikan berpotensi menimbulkan risiko baru? | Ya, satu: `FLAG_SECURE` global mematikan seluruh screenshot. Diubah menjadi terarah pada layar sensitif | `lib/core/secure_screen.dart` |
+| 6 | Apakah tersedia test, bukti reproduksi, atau dokumentasi resmi yang mendukung? | Ya: 16 unit test baru, bukti `run-as`, bukti `aapt2`, dan dokumentasi resmi Android/Flutter | `test/secure_log_test.dart`, `test/token_store_test.dart`, `test/app_config_test.dart` |
+
+## 8. Ringkasan Keputusan
 
 | Keputusan | Jumlah | Rincian |
 |---|:--:|---|
@@ -108,7 +121,7 @@ berbasis `encrypt` package, dengan alasan "lebih terkontrol".
 | Ditolak (berbahaya) | 1 | Enkripsi AES manual |
 | Ditemukan sendiri | 3 | SEC-004, SEC-006, obfuscation |
 
-## 8. Pelajaran
+## 9. Pelajaran
 
 AI berguna untuk menyusun hipotesis cepat, tetapi dua dari enam temuannya salah
 dengan tingkat keyakinan tinggi. Yang menyelamatkan bukan prompt yang lebih panjang,

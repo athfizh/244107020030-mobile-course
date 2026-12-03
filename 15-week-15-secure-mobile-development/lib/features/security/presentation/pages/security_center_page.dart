@@ -20,10 +20,12 @@ class SecurityCenterPage extends ConsumerStatefulWidget {
 }
 
 class _SecurityCenterPageState extends ConsumerState<SecurityCenterPage> {
+  // Nilai contoh sengaja sintetis (semua nol) agar screenshot tidak memuat
+  // data pribadi nyata, sesuai aturan modul: bukti harus tersamarkan.
   final _redactionController = TextEditingController(
     text:
-        'NIK 3573012345678901, HP 081234567890, email a@b.co, '
-        'token Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abc123def456',
+        'NIK 0000000000000000, HP 080000000000, email demo@example.com, '
+        'token Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkZW1vIn0.demo000signature',
   );
 
   static const _tokenStore = SecureTokenStore();
