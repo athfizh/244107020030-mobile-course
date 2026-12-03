@@ -37,7 +37,7 @@ Batas etika: seluruh pengujian dilakukan pada aplikasi dan emulator milik sendir
 | **Kemungkinan** | Sedang. |
 | **Severity** | Tinggi. |
 | **Mitigasi** | Menambahkan `lib/core/secure_log.dart` dengan `SecureLog.redact` (NIK, nomor HP, email, JWT, API key, parameter URL bertanda tangan). Seluruh log dialihkan ke `SecureLog`, dan log dinonaktifkan pada release. |
-| **Verifikasi** | 8 unit test pada `test/secure_log_test.dart`; halaman Pusat Keamanan menampilkan hasil redaksi langsung. |
+| **Verifikasi** | 8 unit test pada `test/secure_log_test.dart`; halaman Pusat Keamanan menampilkan hasil redaksi langsung dengan nilai contoh sintetis (NIK `0000000000000000`, email `demo@example.com`). |
 | **Status** | **Diperbaiki.** |
 
 ### SEC-002 - Backup aplikasi terbuka

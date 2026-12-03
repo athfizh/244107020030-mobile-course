@@ -11,6 +11,14 @@ Praktikum ini meninjau keamanan aplikasi Campus Notify secara sistematis, bukan 
 
 ---
 
+## Ruang Lingkup
+
+Yang ditinjau: kode `lib/`, konfigurasi `android/`, dependensi `pubspec.yaml`, dan artefak `app-release.apk`. Yang **tidak** ditinjau: backend, aturan keamanan Firebase Console, dan perangkat iOS.
+
+Seluruh pengujian dilakukan pada aplikasi dan emulator milik sendiri. Tidak ada data pribadi asli, tidak ada kredensial produksi, dan tidak ada pemindaian layanan pihak lain. Nilai contoh pada layar demonstrasi sengaja sintetis (misalnya NIK `0000000000000000`) agar screenshot tidak memuat data pribadi nyata.
+
+---
+
 ## Fitur Utama
 
 | Fitur | Keterangan |
@@ -127,7 +135,7 @@ Artefak build tidak di-commit. Symbol juga tidak di-commit karena hanya dipakai 
 
 > **Keterangan gambar**
 > - Daftar kontrol aktif dipetakan langsung ke kode OWASP M1, M5, M6, M8, M9, dan M10.
-> - Hasil penyamaran log ditampilkan langsung di layar: NIK, nomor HP, email, dan JWT berubah menjadi penanda.
+> - Hasil penyamaran log ditampilkan langsung di layar: NIK, nomor HP, email, dan JWT berubah menjadi penanda. Nilai contoh sengaja sintetis (semua nol) agar screenshot tidak memuat data pribadi nyata.
 > - Inventaris konfigurasi menegaskan bahwa `--dart-define` hanya berisi konfigurasi, bukan rahasia.
 
 ### Praktikum 2: Secure Storage dan Siklus Hidup Token
@@ -209,6 +217,25 @@ Login
 3. **Sertifikat pinning belum diterapkan.** Domain yang dipakai bukan milik sendiri, dan pinning tanpa rencana rotasi berisiko memutus akses (R4).
 4. **Permission tambahan dari Firebase.** `AD_ID` dan permission Analytics berasal dari dependensi, tidak dapat dilepas tanpa mematikan monitoring Week 14.
 5. **Pengujian pada emulator.** Uji `run-as` dan `FLAG_SECURE` dilakukan pada emulator yang dikendalikan sendiri, bukan perangkat ter-*root* nyata.
+
+---
+
+## Kesesuaian Deliverable Modul
+
+| Tuntutan jobsheet | Bukti di repository | Status |
+|---|---|---|
+| `README.md` menjelaskan tujuan, ruang lingkup, ringkasan hasil | Bagian Tujuan, Ruang Lingkup, Hasil yang Dicapai | Terpenuhi |
+| `docs/threat-model.md` berisi aset, ancaman, kontrol, tingkat risiko awal | 6 aset, 6 aktor, 7 jalur serangan, 9 risiko berprioritas | Terpenuhi |
+| `docs/security-review.md` berisi temuan, bukti, dampak, mitigasi, status | 6 temuan (SEC-001 sampai SEC-006) dengan format field modul | Terpenuhi |
+| `docs/risk-register.md` berisi risiko sisa dan keputusan menerima risiko | 8 risiko (R1-R8), 3 diterima dengan justifikasi dan pemicu tinjauan ulang | Terpenuhi |
+| Minimal 3 perbaikan nyata pada kode/konfigurasi | SEC-001 redaksi log, SEC-002 backup, SEC-003 network config, SEC-006 FLAG_SECURE | Terpenuhi (4) |
+| Setiap perbaikan disertai bukti sebelum/sesudah dan cara verifikasi | Tabel bukti pada `security-review.md` + screenshot before/after | Terpenuhi |
+| Risiko yang diterima dijelaskan alasannya | R2, R3, R4 pada `risk-register.md` bagian 4 | Terpenuhi |
+| Test atau bukti verifikasi untuk perbaikan berprioritas tinggi | 8 tes `secure_log_test.dart`, 4 tes `token_store_test.dart`, 4 tes `app_config_test.dart`, bukti `aapt2` dan `run-as` | Terpenuhi |
+| `screenshots/` berisi bukti yang telah disamarkan | 10 screenshot; nilai contoh sintetis, key tampil tersamar | Terpenuhi |
+| Tidak menyertakan token, kredensial, atau data pribadi | Pemindaian `git grep` pada repo bersih; nilai demo sintetis | Terpenuhi |
+| Dokumentasikan alternatif bila layanan/perangkat tidak tersedia | Bagian Risiko dan Keterbatasan nomor 1-5 | Terpenuhi |
+| Tidak membuat bukti yang tidak benar-benar dijalankan | Semua angka berasal dari perintah yang dijalankan pada emulator dan APK nyata | Terpenuhi |
 
 ---
 
