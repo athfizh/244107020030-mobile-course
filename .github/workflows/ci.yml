@@ -1,4 +1,4 @@
-name: ci
+﻿name: ci
 
 # Pull request diverifikasi sebelum merge. Push ke main dan develop tetap
 # dijalankan sebagai jaring pengaman, termasuk untuk membuktikan pipeline
@@ -26,6 +26,7 @@ jobs:
           - 12-week-12-testing-quality-assurance
           - 13-week-13-ci-cd-automation
           - 14-week-14-deployment-monitoring
+          - 15-week-15-secure-mobile-development
     name: verify ${{ matrix.project }}
     defaults:
       run:
