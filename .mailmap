@@ -1,0 +1,9 @@
+# Memetakan identitas commit lama ke identitas GitHub yang benar.
+# Format: Nama Benar <email-benar> Nama Lama <email-lama>
+#
+# Sebagian commit awal memakai placeholder athfizh@example.com, dan
+# sebagian lain memakai nama singkat "athfizh". File ini membuat
+# `git log`, `git blame`, dan tampilan riwayat menampilkan identitas
+# yang sama tanpa menulis ulang riwayat.
+Athaulla Hafizh <athaullahafizh@gmail.com> athfizh <athfizh@example.com>
+Athaulla Hafizh <athaullahafizh@gmail.com> athfizh <athaullahafizh@gmail.com>
