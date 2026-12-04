@@ -1,4 +1,4 @@
-# Pemrograman Mobile — 16-Week Flutter Course
+# Pemrograman Mobile: 16-Week Flutter Course
 
 **D-IV Teknik Informatika · Politeknik Negeri Malang · Semester 5 (TI-3F)**
 
@@ -117,7 +117,7 @@ flutter test
 
 ## Author
 
-**Athaulla Hafizh** — D-IV Teknik Informatika, Politeknik Negeri Malang
+**Athaulla Hafizh**: D-IV Teknik Informatika, Politeknik Negeri Malang
 
 [![Email](https://img.shields.io/badge/Email-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:athaullahafizh@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/athaullahafizh/)
